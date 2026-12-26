@@ -205,6 +205,19 @@ dialog::backdrop{background:#0d0406b8;animation:fade .4s}
 .note button:hover{background:#fff}.note .close{background:var(--wine);color:var(--ivory);border-color:var(--wine)}.note .close:hover{background:#7d1f36}
 .cr{font-size:.85rem;overflow-wrap:anywhere}
 
+/* 電腦版：內容置中 */
+@media(min-width:761px){
+ #shade{background:linear-gradient(#190a0d99,#190a0d00 120px),radial-gradient(ellipse 75% 70% at 50% 52%,#190a0dcc,#190a0d59)}
+ .act:not(#card,#look,#shoot){align-items:center;text-align:center;padding-bottom:64px}
+ .act:not(#card,#look,#shoot)>:last-child{margin-bottom:auto}
+ .act:not(#card,#look,#shoot) .go{align-self:center}
+ .act:not(#card,#look,#shoot) :is(.row,.words,.chips,.cloth,.tall){justify-content:center}
+ .cards{width:100%;justify-content:center}
+ #pack pre{text-align:left;width:100%}
+ #look .txt{margin-block:auto}
+ #shoot{justify-content:center}
+}
+@media(min-width:1600px) and (min-height:900px){html{font-size:20px}body{font-size:19px}.cards{grid-template-columns:repeat(3,minmax(0,330px));gap:18px}.pics .cards{max-width:1440px}.pics .cards button{height:430px}.cards button{min-height:112px}#shoot .txt{max-width:620px}}
 @media(min-width:761px){.cards[data-k=season]{grid-template-columns:repeat(4,minmax(0,200px))}}
 @media(max-width:760px){
  .act{padding-inline:22px;padding-bottom:max(26px,env(safe-area-inset-bottom))}
