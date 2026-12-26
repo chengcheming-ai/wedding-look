@@ -253,3 +253,4 @@ dialog::backdrop{background:#0d0406b8;animation:fade .4s}
 }
 @media(max-width:760px) and (max-height:700px){.invite,.fan{height:34dvh!important}.fan img{height:23dvh}#card{gap:10px;padding-top:12px}#look .txt{padding-top:28dvh}#look .txt:before{inset:22dvh 0 0}.fit{margin-top:8px}.chip{margin-top:10px}#look .row{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+@media(prefers-reduced-motion:reduce){.fall{display:none}.tas,.invite:after{animation:none!important}}
