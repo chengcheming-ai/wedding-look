@@ -12,19 +12,19 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://chengcheming-ai.github.io/wedding-look/">
-<meta property="og:image" content="https://chengcheming-ai.github.io/wedding-look/og.jpg?v=3">
+<meta property="og:image" content="https://chengcheming-ai.github.io/wedding-look/og.jpg?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236b1429'/%3E%3Cpath d='M12 5l4 5 4-5 2 1-2 9 5 12H7l5-12-2-9z' fill='%23f8efe6'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226d">
+<link rel="stylesheet" href="style.css?v=20261226e">
 </head>
 <body class="at-card">
 <div id="bg" aria-hidden="true"></div><div id="shade"></div>
-<nav><button id="back" type="button">上一步</button><div id="thread" aria-hidden="true"></div></nav>
+<nav><button id="back" type="button">上一步</button><div id="thread" aria-hidden="true"></div><button id="home" type="button">回首頁</button></nav>
 <main id="stage"></main>
 <div id="curtain" aria-live="polite"><p></p></div>
 <dialog id="drawer" aria-label="選擇款式"></dialog>
@@ -35,15 +35,25 @@
 <p id="thanks" hidden>謝謝你的回答！搭配清單可以繼續免費使用。</p>
 <button class="close" type="button">關閉</button></dialog>
 
+<dialog id="fb" class="note" aria-labelledby="ft"><h2 id="ft">想跟我們說什麼？</h2>
+<form id="fbf"><p>只有站長看得到，不會公開。</p>
+<div class="kinds" role="group" aria-label="意見類型"><button type="button" data-k="like">喜歡這裡</button><button type="button" data-k="hard">不好用</button><button type="button" data-k="want">希望增加</button><button type="button" data-k="other">其他</button></div>
+<label for="fbt">你的意見</label><textarea id="fbt" rows="5" maxlength="500" placeholder="例如：想要孕婦也能穿的款式"></textarea>
+<p class="cr">請不要留姓名、電話等個人資料。我們無法個別回覆。</p>
+<p id="fbm" role="status"></p><button class="send" type="submit">送出</button></form>
+<p id="fbok" hidden>收到了，謝謝你花時間告訴我們。</p>
+<button class="close" type="button">關閉</button></dialog>
+
 <dialog id="cred" class="note" aria-labelledby="ct"><h2 id="ct">出處與隱私說明</h2>
 <p>你輸入的名字和回答只留在這個頁面，不會存起來。按下快門時，只會把款式、顏色、配件、身高這些選項送去生成照片；本站不收你的照片，也不保存生成的照片。為了計算每人每天的免費張數，會用無法還原的代碼記錄連線來源，兩天內刪除。</p>
+<p>你主動送出的意見反饋只有站長看得到，最多保存一年，不會連同名字或照片一起送出。</p>
 <p>本站用 GoatCounter 做匿名的流量統計，並記錄網頁錯誤，不使用 Cookie。</p>
 <p id="src" class="cr"></p>
 <p>款式照和試拍照片都由 AI 生成，人物是虛構的，衣服也不是販售中的商品。場景、布料和配件照片來自 Unsplash，部分布料經過調色；照片中的人物和本站沒有合作關係。</p>
 <p class="cr">攝影：@777s、@aiony、@anshography、@anthonytran、@apertureblade、@aseprich、@atiyehfathi、@binhly、@by_syeoni、@chomoda、@color0911、@declansun、@dekosukii、@dm_david、@elsbethcat、@emlalala、@filipgrobgaard、@fjfkkl、@fzeo、@ghilty、@gnhearingglobal、@hieuanhcauam、@hungngng、@husien_bisky1、@istream、@jasonntran、@javierezpeleta、@jerry_318、@jkimperial、@joecalih、@kang_iqbale、@keishakim、@khaledkagii、@khkar、@korie、@lhonkarwanhamasalih、@magnolia_x、@mahdibafande、@mandyunique、@matt909、@mcallage、@modd3er、@mrtiger、@mruqi、@napats、@nassim_boughazi、@przbe、@raheemblacksnows、@randymandyyyyy、@rcsalbum、@sagar_01、@sammyswae、@shali、@stiffduc、@syle_studio、@taeyeonstar、@thatpatrickchan、@theawguide、@unrivaledmarijuana、@vlesy、@wangbinghua、@xiaocheng20180605、@yallu_yy、@yeria、@zacks、@zhangkaiyv、Aashish Chandra、Abu Saied、Alexander Mass、Ali Aziz、Alina Chernovolova、Andrew Hutchings、Anky Lau、Arteum.ro、Aurela Redenica、Austin、Brooke Balentine、Bulbul Ahmed、Chitto Cancio、DIEGO SÁNCHEZ、Darko Mitev、Dwayne joe、Elijah Garza、Elist Nguyen、Ernestine Az、FOTOGRAFÍA EDITORIAL、Farzin Yarahmadi、GLOBALDSIO IT SOLUTION、Giustina Barison、Gohar Avdalyan、Guillaume DHALLUIN、Jahanzeb Ahsan、Jatin Gajjar、Jennifer Marquez、Jerry Wang、Jocelyn Morales、Jonathan Borba、Joseph Recca、Josh Withers、K Studios、K8、Kate K、Kier in Sight Archives、Laura Chouette、Lucas T Photography、Mahbod Akhzami、Martin、Mateus Campos Felipe、Maude Frédérique Lavoie、McFollis、Merve Sehirli Nasir、Michelle McEwen、Mina Rad、Mohamed B.、MontyLov、Napat Saeng、Nataliia Hordiiuk、Olek Buzunov、PRAHANT STUDIO、Paul Siewert、Paula Bustillos、PodMatch、Quang Tran、Reinhart Julian、Ruan Richard Rodrigues、Ryanwar Hanif、S O C I A L . C U T、Sabrianna、Sama Hosseini、Shubhi Verma、Sou Jest、Susan Wilkinson、The AW Creative Digital Marketing、Vadim Yefremov、Vicky Cheng、Wenny Chen、William Warby、Woody Yan、Zulfugar Karimov、blue sky、cal gao、dekosukii._.、engin akyurt、iKshana Productions、mahdi karami、morefun_boy、ola szkolda、pendar shopping、sammy swae、Юлія Дубина、光术 山影</p>
 <button class="close" type="button">關閉</button></dialog>
 
-<script src="season.js?v=20261226d"></script><script src="sketch.js?v=20261226d"></script><script src="invite.js?v=20261226d"></script><script src="config.js?v=20261226d"></script><script src="app.js?v=20261226d"></script>
+<script src="season.js?v=20261226e"></script><script src="sketch.js?v=20261226e"></script><script src="invite.js?v=20261226e"></script><script src="config.js?v=20261226e"></script><script src="app.js?v=20261226e"></script>
 <script data-goatcounter="https://weddinglook-tw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

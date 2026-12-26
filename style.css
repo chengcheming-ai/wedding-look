@@ -254,3 +254,15 @@ dialog::backdrop{background:#0d0406b8;animation:fade .4s}
 @media(max-width:760px) and (max-height:700px){.invite,.fan{height:34dvh!important}.fan img{height:23dvh}#card{gap:10px;padding-top:12px}#look .txt{padding-top:28dvh}#look .txt:before{inset:22dvh 0 0}.fit{margin-top:8px}.chip{margin-top:10px}#look .row{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 @media(prefers-reduced-motion:reduce){.fall{display:none}.tas,.invite:after{animation:none!important}}
+/* 回首頁、意見反饋 */
+nav #home{margin-left:auto;white-space:nowrap}#thread{flex:1}
+[hidden]{display:none!important}
+#card #say{position:fixed;right:clamp(20px,4vw,56px);bottom:18px;font-size:1rem}
+.say{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:6px}.say p{margin:0;opacity:.8}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.note .kinds button{margin:0;min-height:46px}
+.note .kinds [aria-pressed=true]{background:var(--wine);color:var(--ivory);border-color:var(--wine)}
+#fb label{display:block;margin-bottom:6px;font-family:var(--kai)}
+#fb textarea{width:100%;padding:12px;border:1px solid #a87f3f8c;background:#fffaf2;color:inherit;font:inherit;line-height:1.7;resize:vertical}
+#fb textarea:focus-visible{outline:2px solid var(--wine);outline-offset:1px}#fbm:empty{display:none}
+#fb .send{background:var(--wine);color:var(--ivory);border-color:var(--wine)}#fb .send:hover{background:#7d1f36}#fbf:not([hidden])~.close{background:none;color:inherit;border-color:#a87f3f8c}
+@media(max-width:760px){#card #say{position:static;align-self:center;font-size:.95rem}}

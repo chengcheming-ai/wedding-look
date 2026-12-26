@@ -129,7 +129,8 @@ $('#drawer').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
 const ACT={
 card(){
  back('wine');
- stage.innerHTML=`<section class="act" id="card">${INVITE.falling}<div class="fan" aria-hidden="true"><img src="${img('tweed2')}" alt=""><img src="${img('waist3')}" alt="">${INVITE.card(esc(you()))}</div><form><p class="reply">喜酒穿搭推薦</p><h1>收到喜帖了，<b class="k">要穿什麼去？</b></h1><p class="mood">回答 ${ASK.length} 個小問題，我從 ${all().length} 套裡挑 3 套給你，連包包、鞋子和髮型都配好。</p><label for="nm">先告訴我，喜帖上寫誰的名字？</label><input id="nm" maxlength="8" autocomplete="off" placeholder="你的名字或小名" value="${esc(st.name)}"><button class="go"><span>幫我挑一套</span></button></form></section>`;
+ stage.innerHTML=`<section class="act" id="card">${INVITE.falling}<div class="fan" aria-hidden="true"><img src="${img('tweed2')}" alt=""><img src="${img('waist3')}" alt="">${INVITE.card(esc(you()))}</div><form><p class="reply">喜酒穿搭推薦</p><h1>收到喜帖了，<b class="k">要穿什麼去？</b></h1><p class="mood">回答 ${ASK.length} 個小問題，我從 ${all().length} 套裡挑 3 套給你，連包包、鞋子和髮型都配好。</p><label for="nm">先告訴我，喜帖上寫誰的名字？</label><input id="nm" maxlength="8" autocomplete="off" placeholder="你的名字或小名" value="${esc(st.name)}"><button class="go"><span>幫我挑一套</span></button></form><button class="plain" id="say" type="button">意見反饋</button></section>`;
+ $('#say').onclick=()=>feedback('card');
  preload(['hotel','chinese'].map(img));
  $('#nm').oninput=e=>{st.name=e.target.value.trim();$('.you').textContent=you()};
  $('form').onsubmit=e=>{e.preventDefault();$('#nm').blur();$('#card').classList.add('open');track('open');setTimeout(()=>go('ask',0),calm?0:900)};
@@ -213,13 +214,13 @@ fit(){
 },
 shoot(){
  back(st.scene);track('studio');
- stage.innerHTML=`<section class="act" id="shoot"><div class="print"><div class="film" aria-live="polite">${changed().length?sketch({},"ref"):`<img class="ref" src="${img(lookImg())}" alt="" style="object-position:${look()[3]}">`}<p class="lab">${SHOOT_API?changed().length?"你的設計圖，按下快門穿上它":"款式參考，按下快門換成你的造型":"款式參考，試拍即將開放"}</p></div><p class="cap">${esc(st.name)||'你的造型'}<small>${SCENE[st.scene][0]}，${COLOR[st.color][0]}</small></p></div><div class="txt"><h2 tabindex="-1">站到光裡面來。</h2><p class="mood" id="msg">先用模特兒替你試拍，免費 2 張。看喜歡，再換成你自己。</p><p class="askl">模特兒</p><div class="chips"><button type="button" data-m="tw">台系</button><button type="button" data-m="jp">日系</button><button type="button" data-m="kr">韓系</button></div><div class="row">${go_('按下快門','snap')}${plain('再調整一下','re')}</div><div class="pay"><p>想換成你自己的臉？</p><p class="small">再拍 3 張不同場景，加上一組提示詞。貼進你平常用的 AI 工具，就能換到自己的照片上，照片不用交給我們。</p>${plain('加購 3 張和提示詞，NT$49','cta')}</div><div class="row foot">${plain('複製搭配清單','copy')}${plain('重新開始','again')}${plain('出處與隱私說明','credit')}</div></div></section>`;
+ stage.innerHTML=`<section class="act" id="shoot"><div class="print"><div class="film" aria-live="polite">${changed().length?sketch({},"ref"):`<img class="ref" src="${img(lookImg())}" alt="" style="object-position:${look()[3]}">`}<p class="lab">${SHOOT_API?changed().length?"你的設計圖，按下快門穿上它":"款式參考，按下快門換成你的造型":"款式參考，試拍即將開放"}</p></div><p class="cap">${esc(st.name)||'你的造型'}<small>${SCENE[st.scene][0]}，${COLOR[st.color][0]}</small></p></div><div class="txt"><h2 tabindex="-1">站到光裡面來。</h2><p class="mood" id="msg">先用模特兒替你試拍，免費 2 張。看喜歡，再換成你自己。</p><p class="askl">模特兒</p><div class="chips"><button type="button" data-m="tw">台系</button><button type="button" data-m="jp">日系</button><button type="button" data-m="kr">韓系</button></div><div class="row">${go_('按下快門','snap')}${plain('再調整一下','re')}${plain('回首頁，重新挑一套','over')}</div><div class="pay"><p>想換成你自己的臉？</p><p class="small">再拍 3 張不同場景，加上一組提示詞。貼進你平常用的 AI 工具，就能換到自己的照片上，照片不用交給我們。</p>${plain('加購 3 張和提示詞，NT$49','cta')}</div><div class="row foot">${plain('複製搭配清單','copy')}${plain('出處與隱私說明','credit')}</div><div class="say"><p>用起來還順手嗎？</p>${plain('給我們一點意見','say')}</div></div></section>`;
  const M=()=>stage.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.model));M();
  stage.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.model=b.dataset.m;M()});
- $('#snap').onclick=snap;$('#re').onclick=()=>history.back();
+ $('#snap').onclick=snap;$('#over').onclick=home;$('#re').onclick=()=>history.back();
  $('#cta').onclick=()=>{track('cta-49');if(PREVIEW&&window.PACK)go('pack');else $('#dlg').showModal()};
  $('#credit').onclick=()=>$('#cred').showModal();
- $('#again').onclick=()=>{Object.assign(st,{who:'',season:'',weather:'',want:'',mood:'',worry:'',color:''});shots=0;go('card')};
+ $('#say').onclick=()=>feedback('shoot');
  $('#copy').onclick=async e=>{const b=e.currentTarget;track('copy');b.textContent=await copy(freeList())?'已複製':'瀏覽器不允許複製'};
 },
 pack(){if(!window.PACK)return show('shoot');back(st.color,{soft:true});PACK.render(stage)}
@@ -237,11 +238,11 @@ async function snap(){
  if(!f.isConnected)return;b.disabled=false;f.className='film';
  if(r.image){shots++;const src=(/^\/9j/.test(r.image)?'data:image/jpeg;base64,':'data:image/png;base64,')+r.image;
   f.innerHTML=`<img class="dev" src="${src}" alt="依你的造型生成的 AI 模特兒照片">`;
-  m.innerHTML=`${r.left?`這是 AI 模特兒。還可以免費再拍 ${r.left} 張。`:'這是 AI 模特兒。今天的免費 2 張拍完了。'} <a download="我的喜酒造型${shots}.jpg" href="${src}">存下這張</a>`;
-  if(!r.left)b.disabled=true;return}
+  m.innerHTML=`${r.left?`這是 AI 模特兒。還可以免費再拍 ${r.left} 張。`:'這是 AI 模特兒。今天的免費 2 張拍完了。'} <a download="我的喜酒造型${shots}.jpg" href="${src}">存下這張</a>，離開這一頁就看不到了。`;
+  if(!r.left)done();return}
  f.innerHTML='<p>這張沒有顯影</p>';
  m.textContent=code===402?'今天的免費 2 張已經拍完，明天可以再來。':code===429?'今天來拍照的人太多，底片用完了，明天再來。':'這張沒拍成功，不會扣你的免費次數，請再按一次。';
- if(code===402||code===429)b.disabled=true;else window.errlog?.('shoot','試拍失敗 代碼'+code);
+ if(code===402||code===429)done();else window.errlog?.('shoot','試拍失敗 代碼'+code);
 }
 function duo(n,p,alt,txt){return `<section class="act" id="look"><div class="pic"><img src="${img(n)}" alt="${alt}" style="object-position:${p}"></div><div class="txt">${txt}</div></section>`}
 function freeList(){const l=look();return `${st.name?st.name+'的喜酒造型\n':''}${SCENE[st.scene][0]}．${STYLE[st.style][0]}．${COLOR[st.color][0]}\n\n`+[...l[2],...changed().map(x=>`${x[0]}改成${x[1]}`),...ACC.map(a=>accOf(a[0])?.[0]).filter(Boolean)].map(x=>'・'+x).join('\n')+(st.h?`\n\n${hem(l)}`:'')+`\n\n提醒：${SCENE[st.scene][2]}\n台灣、日本、韓國都通用：避開整身白、整身黑，肩膀露出來時加一件外搭。`}
@@ -270,6 +271,28 @@ function show(a,i=0){
 function go(a,i=0){history.pushState({a,i},'');show(a,i)}
 addEventListener('popstate',e=>show(e.state?.a||'card',e.state?.i));
 $('#back').onclick=()=>history.back();
+// 回首頁：清掉這一輪的回答，名字和身高留著
+function home(){Object.assign(st,{who:'',season:'',weather:'',want:'',mood:'',worry:'',color:''});shots=0;track('home');go('card')}
+// 今天不能再拍了：主按鈕換成回首頁
+function done(){$('#snap').hidden=true;const o=$('#over');o.className='go';o.innerHTML='<span>回首頁，重新挑一套</span>';o.parentNode.prepend(o)}
+$('#home').onclick=home;
+
+/* ---------- 意見反饋 ---------- */
+let fbKind='',fbFrom='card';
+const kinds=()=>document.querySelectorAll('[data-k]').forEach(b=>{if(b.closest('#fb'))b.setAttribute('aria-pressed',b.dataset.k===fbKind)});
+function feedback(from){fbFrom=from;fbKind='';kinds();$('#fbm').textContent='';$('#fbf').hidden=false;$('#fbok').hidden=true;$('#fb').showModal()}
+document.querySelectorAll('#fb [data-k]').forEach(b=>b.onclick=()=>{fbKind=b.dataset.k;kinds()});
+$('#fbf').onsubmit=async e=>{e.preventDefault();
+ const text=$('#fbt').value.trim(),m=$('#fbm'),b=$('#fbf .send');
+ if(text.length<2){m.textContent='先寫幾個字再送出。';$('#fbt').focus();return}
+ if(LOCAL){m.textContent='電腦上的預覽版不能送出，請打開公開網頁。';return}
+ b.disabled=true;m.textContent='送出中';let code=0;
+ try{code=(await fetch(SHOOT_API.replace(/shoot$/,'feedback'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:fbKind||'other',text,from:fbFrom}),signal:AbortSignal.timeout(20000)})).status}catch{}
+ b.disabled=false;
+ if(code===200){track('feedback');$('#fbt').value='';$('#fbf').hidden=true;$('#fbok').hidden=false;return}
+ m.textContent=code===429?'今天收到的意見已滿，請明天再告訴我們。':'沒有送出成功，你寫的內容還在，請再按一次。';
+ if(code!==429)window.errlog?.('feedback','反饋送出失敗 代碼'+code);
+};
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{track('answer-'+b.dataset.a);$('#ask').hidden=true;$('#thanks').hidden=false});
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#src').innerHTML=`本季標記依 ${SEASON.label} 趨勢整理，${SEASON.updated} 更新：<br>`+SEASON.sources.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('<br>');
