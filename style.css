@@ -81,17 +81,25 @@ nav button{min-height:44px;font-family:var(--kai);text-shadow:0 1px 8px #0008}
 
 /* 喜帖 */
 #card{flex-direction:row;align-items:center;justify-content:center;gap:clamp(30px,6vw,90px);perspective:1400px;padding-block:24px}
-#card>:first-child{margin-top:0}
-.invite{z-index:1;width:min(20vw,250px);height:min(54vh,410px);background:var(--paper);color:var(--wine);box-shadow:0 2px 3px #0005,0 34px 70px #0009;display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;gap:26px;position:relative;transition:transform 1.3s var(--ease),opacity .9s .35s;transform-origin:50% 0}
-.invite:before,.invite:after{content:"";position:absolute;inset:12px;border:1px solid #a87f3f99}.invite:after{inset:17px;border-color:#a87f3f4d}
-.invite span{writing-mode:vertical-rl;font:400 1.15rem/1.6 var(--kai);letter-spacing:.24em}
-.invite .you{font-size:clamp(1.6rem,5vh,2.3rem);max-height:80%}
+#card>*{margin-top:0}
+.invite{z-index:1;position:relative;height:min(74vh,590px);aspect-ratio:300/546;filter:drop-shadow(0 4px 4px #0006) drop-shadow(0 30px 44px #000a);transition:transform 1.3s var(--ease),opacity .9s .35s;transform-origin:50% 0;container-type:size}
+.invite svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.invite:after{content:"";position:absolute;inset:0 0 17.2%;border-radius:4px;background:linear-gradient(112deg,#fff0 42%,#fff3d199 50%,#fff0 58%) 0/300% 100%;mix-blend-mode:soft-light;animation:foil 6s 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes foil{0%{background-position:120% 0}55%,to{background-position:-60% 0}}
+.words4{position:absolute;inset:22.5% 17% 30%;display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;gap:2.2cqh;color:#6b1429}
+.words4 span{writing-mode:vertical-rl;font:400 3.1cqh/1.5 var(--kai);letter-spacing:.2em;white-space:nowrap}
+.words4 .you{font-size:6.2cqh;letter-spacing:.08em;color:#8f1a36;text-shadow:0 0 1px #c9a266,0 1px 0 #e9c987}
+.tas{transform-origin:150px 446px;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.fall{position:fixed;inset:0;margin:0!important;overflow:hidden;pointer-events:none;animation:none!important}
+.fall i{position:absolute;left:var(--x);top:-30px;width:var(--s);height:calc(var(--s)*1.35);border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#ffd9d0,#c94a62);opacity:0;animation:fall var(--t) var(--d) linear infinite}
+.fall .gd{background:linear-gradient(135deg,#fff0c4,#b57f2e);border-radius:50%;width:5px;height:5px}
+@keyframes fall{0%{opacity:0;transform:none}8%,80%{opacity:.85}to{opacity:0;transform:translate(calc(var(--r)*90px),108vh) rotate(calc(var(--r)*560deg))}}
 #card form{display:grid;justify-items:start;gap:8px;max-width:440px;transition:opacity .5s}
 #card h1{font:400 clamp(2rem,3.9vw,3.1rem)/1.35 var(--kai);letter-spacing:.03em}
 #card .reply{margin:0}#card .mood{margin:2px 0 14px}
 .fan{position:relative;flex:none;display:grid;place-items:center;width:min(44vw,560px)}
-.fan img{position:absolute;width:min(21vw,250px);height:min(50vh,380px);object-fit:cover;object-position:50% 25%;box-shadow:0 24px 50px #0009;transition:transform 1s var(--ease),opacity .8s}
-.fan img:first-child{transform:translateX(-62%) rotate(-7deg)}.fan img:nth-child(2){transform:translateX(62%) rotate(7deg)}
+.fan img{position:absolute;width:min(21vw,250px);height:min(50vh,380px);object-fit:cover;object-position:50% 25%;border:5px solid #f6e6c4;outline:2px solid #b98a35;outline-offset:-9px;box-shadow:0 24px 50px #0009;transition:transform 1s var(--ease),opacity .8s}
+.fan img:first-child{transform:translateX(-74%) rotate(-8deg)}.fan img:nth-child(2){transform:translateX(74%) rotate(8deg)}
 .open .fan img{opacity:0}
 #card label{font:400 1.15rem/1.6 var(--kai)}
 #nm{width:100%;background:none;border:0;border-bottom:1px solid var(--gold);height:52px;font:400 1.3rem var(--kai);outline:0;border-radius:0}
@@ -205,28 +213,25 @@ dialog::backdrop{background:#0d0406b8;animation:fade .4s}
 .note button:hover{background:#fff}.note .close{background:var(--wine);color:var(--ivory);border-color:var(--wine)}.note .close:hover{background:#7d1f36}
 .cr{font-size:.85rem;overflow-wrap:anywhere}
 
-/* 電腦版：內容置中 */
-@media(min-width:761px){
- #shade{background:linear-gradient(#190a0d99,#190a0d00 120px),radial-gradient(ellipse 75% 70% at 50% 52%,#190a0dcc,#190a0d59)}
- .act:not(#card,#look,#shoot){align-items:center;text-align:center;padding-bottom:64px}
- .act:not(#card,#look,#shoot)>:last-child{margin-bottom:auto}
- .act:not(#card,#look,#shoot) .go{align-self:center}
- .act:not(#card,#look,#shoot) :is(.row,.words,.chips,.cloth,.tall){justify-content:center}
- .cards{width:100%;justify-content:center}
- #pack pre{text-align:left;width:100%}
- #look .txt{margin-block:auto}
- #shoot{justify-content:center}
-}
+/* 內容置中：電腦、窄視窗、手機都一樣 */
+#shade{background:linear-gradient(#190a0d99,#190a0d00 120px),radial-gradient(ellipse 85% 70% at 50% 52%,#190a0dcc,#190a0d66)}
+.act:not(#card,#look,#shoot){align-items:center;text-align:center;padding-bottom:64px}
+.act:not(#card,#look,#shoot)>:last-child{margin-bottom:auto}
+.act:not(#card,#look,#shoot) .go{align-self:center}
+.act:not(#card,#look,#shoot) :is(.row,.words,.chips,.cloth,.tall){justify-content:center}
+.cards{width:100%;justify-content:center}
+#pack pre{text-align:left;width:100%}
+@media(min-width:761px){#look .txt{margin-block:auto}#shoot{justify-content:center}}
 @media(min-width:1600px) and (min-height:900px){html{font-size:20px}body{font-size:19px}.cards{grid-template-columns:repeat(3,minmax(0,330px));gap:18px}.pics .cards{max-width:1440px}.pics .cards button{height:430px}.cards button{min-height:112px}#shoot .txt{max-width:620px}}
 @media(min-width:761px){.cards[data-k=season]{grid-template-columns:repeat(4,minmax(0,200px))}}
 @media(max-width:760px){
  .act{padding-inline:22px;padding-bottom:max(26px,env(safe-area-inset-bottom))}
- #card{flex-direction:column;gap:16px;justify-content:safe center;padding-top:20px}.invite{width:34vw;height:27dvh;gap:9px}.invite span{font-size:.78rem;letter-spacing:.14em}.invite .you{font-size:1.25rem}.invite:before{inset:7px}.invite:after{inset:10px}
- .fan{width:100%;height:30dvh}.fan img{width:33vw;height:25dvh}#card h1{font-size:1.75rem}#card .mood{margin-bottom:6px;line-height:1.7}#card .go{margin-top:8px}
+ #card{flex-direction:column;gap:16px;justify-content:safe center;padding-top:20px}.invite{height:41dvh}
+ .fan{width:100%;height:41dvh}.fan img{width:30vw;height:26dvh}#card h1{font-size:1.75rem}#card .mood{margin-bottom:6px;line-height:1.7}#card .go{margin-top:8px}
  #card form{width:100%}#card .go{justify-self:stretch;text-align:center}
  .cards{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.cards button{min-height:78px;padding:14px;font-size:1.1rem}
  .pics .cards{grid-template-columns:1fr 1fr 1fr;gap:8px}.pics .cards button{height:27dvh}.pics .cards span{font-size:1rem;bottom:14px;inset-inline:6px}
- .words{display:grid;grid-template-columns:1fr 1fr;justify-items:start;gap:0 16px}
+ .words{display:grid;grid-template-columns:auto auto;justify-items:center;gap:4px 40px}
  .cloth{gap:12px 10px}.cloth button{width:96px}.cloth.full{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 4px}.cloth.full button{width:auto;font-size:.85rem}.cloth.full i{width:50px;height:50px}
  .chips{gap:0 20px}
  #look{display:block}
@@ -246,5 +251,5 @@ dialog::backdrop{background:#0d0406b8;animation:fade .4s}
  .parts{gap:0 18px;margin-top:8px}.parts button{padding:6px 0}.cloth.full{grid-template-columns:repeat(6,1fr)}.cloth.full i{width:42px;height:42px}
  body.at-design nav button{color:#3d1119;text-shadow:none}body.at-design nav:before{display:none}
 }
-@media(max-width:760px) and (max-height:700px){#look .txt{padding-top:28dvh}#look .txt:before{inset:22dvh 0 0}.fit{margin-top:8px}.chip{margin-top:10px}#look .row{margin-top:14px}}
+@media(max-width:760px) and (max-height:700px){.invite,.fan{height:34dvh!important}.fan img{height:23dvh}#card{gap:10px;padding-top:12px}#look .txt{padding-top:28dvh}#look .txt:before{inset:22dvh 0 0}.fit{margin-top:8px}.chip{margin-top:10px}#look .row{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}

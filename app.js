@@ -129,7 +129,7 @@ $('#drawer').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
 const ACT={
 card(){
  back('wine');
- stage.innerHTML=`<section class="act" id="card"><div class="fan" aria-hidden="true"><img src="${img('tweed2')}" alt=""><img src="${img('waist3')}" alt=""><div class="invite"><span>謹訂於良辰吉日</span><span>敬備喜筵　恭請</span><span class="you">${esc(you())}</span><span>光臨</span></div></div><form><p class="reply">喜酒穿搭推薦</p><h1>收到喜帖了，<b class="k">要穿什麼去？</b></h1><p class="mood">回答 ${ASK.length} 個小問題，我從 ${all().length} 套裡挑 3 套給你，連包包、鞋子和髮型都配好。</p><label for="nm">先告訴我，喜帖上寫誰的名字？</label><input id="nm" maxlength="8" autocomplete="off" placeholder="你的名字或小名" value="${esc(st.name)}"><button class="go"><span>幫我挑一套</span></button></form></section>`;
+ stage.innerHTML=`<section class="act" id="card">${INVITE.falling}<div class="fan" aria-hidden="true"><img src="${img('tweed2')}" alt=""><img src="${img('waist3')}" alt="">${INVITE.card(esc(you()))}</div><form><p class="reply">喜酒穿搭推薦</p><h1>收到喜帖了，<b class="k">要穿什麼去？</b></h1><p class="mood">回答 ${ASK.length} 個小問題，我從 ${all().length} 套裡挑 3 套給你，連包包、鞋子和髮型都配好。</p><label for="nm">先告訴我，喜帖上寫誰的名字？</label><input id="nm" maxlength="8" autocomplete="off" placeholder="你的名字或小名" value="${esc(st.name)}"><button class="go"><span>幫我挑一套</span></button></form></section>`;
  preload(['hotel','chinese'].map(img));
  $('#nm').oninput=e=>{st.name=e.target.value.trim();$('.you').textContent=you()};
  $('form').onsubmit=e=>{e.preventDefault();$('#nm').blur();$('#card').classList.add('open');track('open');setTimeout(()=>go('ask',0),calm?0:900)};
